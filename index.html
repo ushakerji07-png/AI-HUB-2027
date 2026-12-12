@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI HUB 2027</title>
+<title>AI HUB 2027 | Discover AI Tools</title>
 
 <style>
 * {
@@ -12,181 +13,194 @@
   box-sizing: border-box;
 }
 
+:root {
+  --gold: #e9b949;
+  --bg: #080a10;
+  --card: #121722;
+  --muted: #9ba3b4;
+}
+
 body {
-  background: #080d1b;
+  background: var(--bg);
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
+  padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 6%;
-  background: #10182b;
-  border-bottom: 1px solid #273653;
+  border-bottom: 1px solid #252b36;
 }
 
 .logo {
   font-size: 23px;
   font-weight: bold;
-  color: #a78bfa;
+  color: var(--gold);
 }
 
-nav a {
+.logo span {
   color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 13px;
+}
+
+.tag {
+  color: var(--gold);
+  border: 1px solid #80652e;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
 }
 
 .hero {
   text-align: center;
-  padding: 75px 15px 45px;
+  padding: 65px 18px 35px;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 7vw, 55px);
+  font-size: 38px;
   margin-bottom: 15px;
 }
 
 .hero h1 span {
-  color: #a78bfa;
+  color: var(--gold);
 }
 
 .hero p {
-  color: #aab5ca;
-  margin-bottom: 25px;
+  color: var(--muted);
   line-height: 1.6;
+  max-width: 500px;
+  margin: auto;
 }
 
 .search {
-  max-width: 550px;
-  margin: auto;
-  display: flex;
-  background: #17223b;
-  border: 1px solid #475a7d;
-  border-radius: 12px;
-  padding: 5px;
+  margin: 25px auto;
+  max-width: 520px;
+  padding: 0 15px;
 }
 
 .search input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #343b48;
+  background: #151b27;
   color: white;
-  border: none;
-  outline: none;
-  padding: 12px;
   font-size: 15px;
+  outline: none;
 }
 
-.search button {
-  background: #8055ed;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
+.search input:focus {
+  border-color: var(--gold);
 }
 
 .categories {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
   gap: 10px;
-  padding: 15px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  scrollbar-width: none;
 }
 
 .categories button {
-  background: #17223b;
-  border: 1px solid #344566;
+  flex-shrink: 0;
+  background: #171d29;
   color: white;
-  padding: 10px 16px;
-  border-radius: 20px;
+  border: 1px solid #343b48;
+  padding: 10px 17px;
+  border-radius: 25px;
   cursor: pointer;
 }
 
-.categories button.active {
-  background: #8055ed;
-  border-color: #8055ed;
+.categories button.active,
+.categories button:hover {
+  background: var(--gold);
+  color: black;
+  border-color: var(--gold);
 }
 
 .section {
-  padding: 35px 6%;
+  padding: 25px 18px;
 }
 
 .section h2 {
-  margin-bottom: 22px;
-  font-size: 25px;
+  margin-bottom: 20px;
+  font-size: 23px;
 }
 
-.tools {
+.section h2 span {
+  color: var(--gold);
+}
+
+.grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit, minmax(220px, 1fr)
-  );
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
 }
 
-.card {
-  background: #121d33;
-  border: 1px solid #283b5c;
-  padding: 22px;
+.tool {
+  background: var(--card);
+  border: 1px solid #293140;
+  padding: 17px 13px;
   border-radius: 15px;
   transition: 0.25s;
+  min-width: 0;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #a78bfa;
+.tool:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
 }
 
-.card .icon {
-  font-size: 35px;
-  margin-bottom: 15px;
+.tool .emoji {
+  font-size: 29px;
+  margin-bottom: 12px;
 }
 
-.card h3 {
-  margin-bottom: 10px;
+.tool h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
-.card p {
-  color: #aab5ca;
-  font-size: 14px;
+.tool p {
+  color: var(--muted);
+  font-size: 12px;
   line-height: 1.5;
-  min-height: 42px;
-  margin-bottom: 18px;
+  min-height: 36px;
 }
 
-.card a {
+.tool a {
   display: inline-block;
-  background: #8055ed;
-  color: white;
+  margin-top: 15px;
+  color: var(--gold);
   text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 8px;
   font-size: 13px;
+  font-weight: bold;
 }
 
-.card small {
-  color: #77e6a5;
-  display: block;
-  margin-top: 12px;
+.empty {
+  display: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 35px 10px;
 }
 
 footer {
   text-align: center;
-  padding: 30px 15px;
-  background: #10182b;
-  color: #aab5ca;
-  margin-top: 40px;
+  border-top: 1px solid #293140;
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
 }
 
-.empty {
-  color: #aab5ca;
-  text-align: center;
-  padding: 30px;
-  display: none;
+footer span {
+  color: var(--gold);
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 31px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -194,147 +208,175 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🤖 AI HUB 2027</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#tools">Tools</a>
-  </nav>
+  <div class="logo">AI <span>HUB</span> 2027</div>
+  <div class="tag">✦ PREMIUM</div>
 </header>
 
-<section class="hero" id="home">
-  <h1>Discover the Power of <span>AI</span></h1>
-
-  <p>
-    Explore amazing AI tools in one place.
-    Make your work smarter and easier.
-  </p>
-
-  <div class="search">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search AI tools..."
-      oninput="filterTools()"
-    >
-    <button onclick="filterTools()">Search</button>
-  </div>
+<section class="hero">
+  <h1>Discover The <span>Power</span> Of AI</h1>
+  <p>Your destination to explore powerful AI tools.
+  Create, learn, design and grow with artificial intelligence.</p>
 </section>
 
-<div class="categories">
-  <button class="active" onclick="setCategory('All',this)">All</button>
-  <button onclick="setCategory('Chat',this)">Chat AI</button>
-  <button onclick="setCategory('Image',this)">Image AI</button>
-  <button onclick="setCategory('Writing',this)">Writing AI</button>
-  <button onclick="setCategory('Design',this)">Design AI</button>
+<div class="search">
+  <input
+    type="text"
+    id="search"
+    placeholder="🔍 Search AI tools..."
+  >
 </div>
 
-<section class="section" id="tools">
-  <h2>🔥 Explore AI Tools</h2>
+<div class="categories">
+  <button class="active" data-category="All">All Tools</button>
+  <button data-category="Chat">Chat AI</button>
+  <button data-category="Image">Image AI</button>
+  <button data-category="Writing">Writing</button>
+  <button data-category="Design">Design</button>
+  <button data-category="Research">Research</button>
+</div>
 
-  <div class="tools" id="toolGrid">
+<section class="section">
+  <h2>Explore <span>AI Tools</span></h2>
 
-    <div class="card" data-category="Chat">
-      <div class="icon">💬</div>
+  <div class="grid" id="toolGrid">
+
+    <div class="tool" data-category="Chat">
+      <div class="emoji">🤖</div>
       <h3>ChatGPT</h3>
-      <p>Ask questions, learn, write and explore ideas.</p>
-      <a href="https://chatgpt.com/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free plan available</small>
+      <p>AI assistant for questions and creativity.</p>
+      <a href="https://chatgpt.com/" target="_blank">Explore →</a>
     </div>
 
-    <div class="card" data-category="Chat">
-      <div class="icon">✨</div>
-      <h3>Google Gemini</h3>
-      <p>Explore Google's AI assistant and get help.</p>
-      <a href="https://gemini.google.com/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free plan available</small>
+    <div class="tool" data-category="Chat">
+      <div class="emoji">✨</div>
+      <h3>Gemini</h3>
+      <p>Google's powerful AI assistant.</p>
+      <a href="https://gemini.google.com/" target="_blank">Explore →</a>
     </div>
 
-    <div class="card" data-category="Image">
-      <div class="icon">🎨</div>
-      <h3>Microsoft Designer</h3>
-      <p>Create visual designs with AI assistance.</p>
-      <a href="https://designer.microsoft.com/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free access options</small>
+    <div class="tool" data-category="Chat">
+      <div class="emoji">🧠</div>
+      <h3>Claude</h3>
+      <p>AI for writing and problem solving.</p>
+      <a href="https://claude.ai/" target="_blank">Explore →</a>
     </div>
 
-    <div class="card" data-category="Writing">
-      <div class="icon">✍️</div>
-      <h3>Grammarly</h3>
-      <p>Improve your writing and check grammar.</p>
-      <a href="https://www.grammarly.com/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free plan available</small>
-    </div>
-
-    <div class="card" data-category="Design">
-      <div class="icon">🖌️</div>
-      <h3>Canva</h3>
-      <p>Design graphics, presentations and websites.</p>
-      <a href="https://www.canva.com/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free plan available</small>
-    </div>
-
-    <div class="card" data-category="Chat">
-      <div class="icon">🔎</div>
+    <div class="tool" data-category="Research">
+      <div class="emoji">🔎</div>
       <h3>Perplexity</h3>
-      <p>Explore AI-powered search and research.</p>
-      <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Open Tool ↗</a>
-      <small>Free plan available</small>
+      <p>AI-powered research and answers.</p>
+      <a href="https://www.perplexity.ai/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Image">
+      <div class="emoji">🎨</div>
+      <h3>Leonardo AI</h3>
+      <p>Create images using AI.</p>
+      <a href="https://leonardo.ai/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Design">
+      <div class="emoji">🖌️</div>
+      <h3>Canva</h3>
+      <p>Design graphics and presentations.</p>
+      <a href="https://www.canva.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Image">
+      <div class="emoji">🖼️</div>
+      <h3>Microsoft Designer</h3>
+      <p>Create designs and AI images.</p>
+      <a href="https://designer.microsoft.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Writing">
+      <div class="emoji">✍️</div>
+      <h3>Grammarly</h3>
+      <p>Improve writing and grammar.</p>
+      <a href="https://www.grammarly.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Writing">
+      <div class="emoji">📝</div>
+      <h3>QuillBot</h3>
+      <p>Writing and paraphrasing assistant.</p>
+      <a href="https://quillbot.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Image">
+      <div class="emoji">🌈</div>
+      <h3>Adobe Firefly</h3>
+      <p>Explore AI-powered creative tools.</p>
+      <a href="https://firefly.adobe.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Research">
+      <div class="emoji">📚</div>
+      <h3>NotebookLM</h3>
+      <p>Learn and research with your sources.</p>
+      <a href="https://notebooklm.google.com/" target="_blank">Explore →</a>
+    </div>
+
+    <div class="tool" data-category="Chat">
+      <div class="emoji">💡</div>
+      <h3>DeepSeek</h3>
+      <p>AI assistant for reasoning and coding.</p>
+      <a href="https://www.deepseek.com/" target="_blank">Explore →</a>
     </div>
 
   </div>
 
   <div class="empty" id="empty">
-    No matching tools found. Try another search!
+    No tools found. Try another search.
   </div>
 </section>
 
 <footer>
-  <h3>🤖 AI HUB 2027</h3>
-  <p>Discover. Explore. Create with AI.</p>
-  <p>© 2027 AI HUB. All rights reserved.</p>
+  <p>© 2027 <span>AI HUB</span> — All Rights Reserved.</p>
+  <p>Discover • Create • Innovate</p>
+  <p>Made with ❤️ for AI lovers</p>
 </footer>
 
 <script>
-let selectedCategory = "All";
+const search = document.getElementById("search");
+const buttons = document.querySelectorAll(".categories button");
+const cards = document.querySelectorAll(".tool");
+const empty = document.getElementById("empty");
+
+let activeCategory = "All";
 
 function filterTools() {
-  const search = document
-    .getElementById("searchInput")
-    .value.toLowerCase();
-
-  const cards = document.querySelectorAll(".card");
-  let visible = 0;
+  const query = search.value.toLowerCase();
+  let count = 0;
 
   cards.forEach(card => {
-    const text = card.innerText.toLowerCase();
-    const category = card.dataset.category;
-
-    const matchesSearch = text.includes(search);
+    const matchesText = card.innerText.toLowerCase().includes(query);
     const matchesCategory =
-      selectedCategory === "All" ||
-      category === selectedCategory;
+      activeCategory === "All" ||
+      card.dataset.category === activeCategory;
 
-    if (matchesSearch && matchesCategory) {
-      card.style.display = "block";
-      visible++;
-    } else {
-      card.style.display = "none";
-    }
+    const show = matchesText && matchesCategory;
+
+    card.style.display = show ? "block" : "none";
+
+    if (show) count++;
   });
 
-  document.getElementById("empty").style.display =
-    visible === 0 ? "block" : "none";
+  empty.style.display = count === 0 ? "block" : "none";
 }
 
-function setCategory(category, button) {
-  selectedCategory = category;
+search.addEventListener("input", filterTools);
 
-  document.querySelectorAll(".categories button")
-    .forEach(btn => btn.classList.remove("active"));
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(btn => btn.classList.remove("active"));
 
-  button.classList.add("active");
-  filterTools();
-}
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+
+    filterTools();
+  });
+});
 </script>
 
 </body>
